@@ -35,7 +35,7 @@
     "generate"
   ],
   "author": "Redox, Inc",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/RedoxEngine/redox-hl7-v2/issues"
   },
