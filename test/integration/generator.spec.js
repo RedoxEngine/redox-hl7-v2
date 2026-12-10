@@ -314,7 +314,7 @@ describe('Generate an hl7 message', function() {
     expect(hl7).to.equal(outputHL7);
   });
 
-  const json = {
+  const multiRolJson = {
     MSH: {
       '1': '|',
       '2': '^~\\&',
@@ -672,7 +672,7 @@ describe('Generate an hl7 message', function() {
   };
 
   it('should write segments of the same type that occur in multiple places in the same group in the appropriate places', function () {
-    const hl7 = generator.write(json);
+    const hl7 = generator.write(multiRolJson);
 
     // For debug purposes, print out the full hl7.
     // console.log('Generated HL7');
@@ -692,7 +692,7 @@ describe('Generate an hl7 message', function() {
   });
 
   it('should write segments correctly when an array is supplied and a single segment is expected', function () {
-    const json2 = { ...json };
+    const json2 = { ...multiRolJson };
     json2.EVN = [json2.EVN, json2.EVN];
     const hl7 = generator.write(json2);
     console.log(hl7.replace(/\r/g, '\n'));
