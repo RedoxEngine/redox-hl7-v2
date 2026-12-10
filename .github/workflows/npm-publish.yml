@@ -17,12 +17,13 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
-      # Ensure npm 11.5.1 or later is installed
+      # Ensure npm 11.5.1 or later is installed (required for trusted publishing).
+      # Pinned to the 11.x major so a new npm major cannot break this step.
       - name: Update npm
-        run: npm install -g npm@latest
+        run: npm install -g npm@^11.5.1
       - run: npm ci
       - run: npm run build --if-present
       - run: npm test
